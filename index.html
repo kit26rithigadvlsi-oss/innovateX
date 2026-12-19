@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>innovateX · Practical knowledge, carried forward</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#14213d;--mute:#5b6678;--line:#d5dce6;--hi:#ffc93c;--fail:#c2394d;--ok:#1f8a5f;--fix-bg:#e6f4ee;--fail-bg:#fbeaed;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1624;--card:#17213a;--ink:#eaf0fa;--mute:#9aa7bd;--line:#2a3756;--fail:#ff7a8d;--ok:#4fd1a0;--fix-bg:#12342a;--fail-bg:#3a1d26}}
+:root[data-theme="dark"]{--bg:#0f1624;--card:#17213a;--ink:#eaf0fa;--mute:#9aa7bd;--line:#2a3756;--fail:#ff7a8d;--ok:#4fd1a0;--fix-bg:#12342a;--fail-bg:#3a1d26}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:10px;flex-wrap:wrap}
+.logo{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;cursor:pointer;background:none;border:0;padding:0}
+.logo b{background:var(--hi);color:#14213d;padding:0 5px;border-radius:4px;margin-left:1px}
+nav{display:flex;gap:6px}
+.nv{border:0;background:transparent;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:500}
+.nv:hover{background:var(--line)}
+.nv[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.btn{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:8px 18px;cursor:pointer;font-weight:500}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.pri:hover{background:var(--hi);color:#14213d;border-color:var(--hi)}
+.btn:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.hero{padding:30px 0 10px}
+.hero h1{font-size:clamp(36px,7.5vw,60px);font-weight:800;letter-spacing:-.02em;max-width:11em}
+.hero p{color:var(--mute);max-width:34em;margin:14px 0 22px;font-size:18px}
+.search{display:flex;gap:8px;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:6px 6px 6px 16px;align-items:center}
+.search input{flex:1;border:0;background:transparent;font-size:17px;min-width:0;padding:10px 0}
+.search input:focus{outline:none}
+.search:focus-within{box-shadow:0 0 0 4px var(--hi)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px;align-items:center}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select.tp{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px}
+h2.sec{font-size:26px;margin:34px 0 12px}
+.count{color:var(--mute);font-size:14px;margin:18px 0 10px}
+.item{background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--fail);border-radius:12px;padding:16px 18px;margin-bottom:12px;cursor:pointer;display:block;width:100%;text-align:left}
+.item:hover{border-color:var(--ink);border-left-color:var(--fail)}
+.item.v{border-left-color:var(--ok)}
+.item h3{font-size:20px;margin:6px 0}
+.item p{margin:0;color:var(--mute);font-size:15px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}
+.tag{background:var(--bg);border-radius:6px;padding:2px 8px}
+.badge{font-weight:600;border-radius:6px;padding:2px 8px;font-size:13px}
+.badge.ok{background:var(--fix-bg);color:var(--ok)}
+.badge.un{background:var(--fail-bg);color:var(--fail)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--hi);color:#14213d;font-weight:700;margin-bottom:8px}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;color:var(--mute);font-size:14px}
+.stats b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:28px;color:var(--ink)}
+.empty{background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--mute)}
+.back{background:none;border:0;cursor:pointer;color:var(--mute);padding:6px 0;margin-bottom:8px}
+.case h1{font-size:clamp(28px,6vw,42px);margin:10px 0 14px}
+.blk{border-radius:12px;padding:16px 18px;margin:12px 0;background:var(--card);border:1.5px solid var(--line)}
+.blk h2{font-size:17px;margin-bottom:6px}
+.blk.f{background:var(--fail-bg);border-color:transparent}.blk.f h2{color:var(--fail)}
+.blk.x{background:var(--fix-bg);border-color:transparent}.blk.x h2{color:var(--ok)}
+.blk.l{border-left:6px solid var(--hi)}
+.blk p{margin:0;white-space:pre-wrap}
+.vote{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0}
+.meter{flex:1;min-width:180px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.form label{display:block;font-weight:600;margin:16px 0 6px}
+.form input,.form select,.form textarea{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.form textarea{min-height:84px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.nv{padding:7px 10px;font-size:14px}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+footer{color:var(--mute);font-size:13px;text-align:center;margin-top:36px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <button class="logo" onclick="go('home')" aria-label="innovateX home">innovate<b>X</b></button>
+  <nav aria-label="Main">
+    <button class="nv" id="n-home" onclick="go('home')">Home</button>
+    <button class="nv" id="n-explore" onclick="go('explore')">Explore</button>
+    <button class="nv" id="n-contribute" onclick="go('contribute')">Contribute</button>
+  </nav>
+</header>
+<main id="app"></main>
+<footer>innovateX · SDG 4 Quality Education · Student Innovation Platform · Prototype with demo stories</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var DEPTS=["All","AI & DS","CSE","ECE","VLSI","EEE","Mechanical"];
+var VERIFY_AT=5;
+var seed=[
+{id:1,title:"Student Attendance System: duplicate rows after every sync",dept:"AI & DS",topic:"Database",author:"Senior, final year",
+ problem:"Our attendance app wrote the same student twice whenever the sync button was pressed twice, so percentages were wrong.",
+ failed:"We deleted duplicates by hand each week and tried checking for repeats in the Python code. New duplicates kept appearing.",
+ fix:"We added a UNIQUE constraint on (student_id, date) in the database and used INSERT OR IGNORE, so the database itself refuses repeats.",
+ lesson:"Enforce rules in the database, not only in your code.",helped:6},
+{id:2,title:"Python data analysis: results changed every time I ran it",dept:"AI & DS",topic:"Programming",author:"Senior, final year",
+ problem:"The same notebook gave different accuracy and chart values on each run.",
+ failed:"We reran cells in a different order and restarted the kernel, hoping it was a glitch.",
+ fix:"The train-test split and the model used random sampling. Setting a fixed random_state and running the notebook top to bottom made results repeatable.",
+ lesson:"Fix your random seed before you compare any two results.",helped:4},
+{id:3,title:"ESP32 keeps resetting when the camera starts",dept:"ECE",topic:"Embedded",author:"Senior, final year",
+ problem:"The board rebooted the moment the camera module initialised, and Wi-Fi dropped at the same time.",
+ failed:"We changed the code, re-flashed three times and swapped the USB cable. The reset kept happening.",
+ fix:"The 5V supply sagged under camera load. A 470µF capacitor near the board and a 2A supply fixed it.",
+ lesson:"If a board resets only under load, measure the supply before touching the code.",helped:7},
+{id:4,title:"Verilog simulation passes but the FPGA output is wrong",dept:"VLSI",topic:"Verilog",author:"Senior, final year",
+ problem:"Our counter worked in the testbench but showed random values on the board.",
+ failed:"We re-wrote the counter logic and re-ran the same simulation again and again.",
+ fix:"The button input was not synchronised or debounced. Adding a two-flop synchroniser and a debounce delay matched the board to the simulation.",
+ lesson:"A passing testbench only proves your testbench. Real inputs are noisy.",helped:3},
+{id:5,title:"React app shows a blank page after deployment",dept:"CSE",topic:"Web",author:"Senior, final year",
+ problem:"The site worked on localhost but showed a white screen on the hosted link.",
+ failed:"We rebuilt the project and cleared the cache. Nothing changed.",
+ fix:"The app was hosted in a sub-folder. Setting the correct base path in the build config made the files load.",
+ lesson:"Open the browser console first. A 404 on the JS file points to the path, not your code.",helped:5},
+{id:6,title:"3D printed gear cracked under load",dept:"Mechanical",topic:"Design",author:"Senior, final year",
+ problem:"A PLA gear in our prototype gearbox broke within minutes of running.",
+ failed:"We printed it thicker. It still cracked along the layer lines.",
+ fix:"We rotated the print orientation so layers ran across the load, and switched to PETG with 60% infill.",
+ lesson:"Print orientation matters more than wall thickness.",helped:2}
+];
+var store={extra:[],votes:{},voted:{}};
+try{var raw=localStorage.getItem("innovatex:v1");if(raw){var p=JSON.parse(raw);if(p&&p.extra)store=p}}catch(e){}
+function save(){try{localStorage.setItem("innovatex:v1",JSON.stringify(store))}catch(e){}}
+function all(){return seed.concat(store.extra)}
+function votes(c){return c.helped+(store.votes[c.id]||0)}
+var state={view:"home",q:"",dept:"All",topic:"All",open:null,back:"home"};
+var app=document.getElementById("app");
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function toast(t){var e=document.getElementById("toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},1800)}
+function go(v,id){if(v==="case")state.back=state.view==="case"?state.back:state.view;state.view=v;state.open=id||null;window.scrollTo(0,0);render()}
+function matches(c){
+  if(state.dept!=="All"&&c.dept!==state.dept)return false;
+  if(state.topic!=="All"&&c.topic!==state.topic)return false;
+  var w=state.q.toLowerCase().split(/\s+/).filter(Boolean);
+  var h=(c.title+" "+c.problem+" "+c.failed+" "+c.fix+" "+c.topic+" "+c.dept).toLowerCase();
+  return w.every(function(x){return h.indexOf(x)>-1});
+}
+function card(c){
+  var v=votes(c)>=VERIFY_AT;
+  return '<button class="item'+(v?' v':'')+'" onclick="go(\'case\','+c.id+')"><div class="meta"><span class="tag">'+esc(c.dept)+'</span><span class="tag">'+esc(c.topic)+'</span>'+
+   (v?'<span class="badge ok">Verified</span>':'<span class="badge un">Needs testing</span>')+'</div><h3>'+esc(c.title)+'</h3><p>'+esc(c.problem)+'</p>'+
+   '<div class="meta" style="margin-top:10px">'+votes(c)+' juniors found this useful</div></button>';
+}
+function home(){
+  var feat=all().slice().sort(function(a,b){return votes(b)-votes(a)}).slice(0,3);
+  app.innerHTML='<section class="hero"><h1>Practical knowledge, carried forward.</h1><p>Find real project problems, fixes and lessons from your seniors.</p>'+
+   '<form class="search" onsubmit="event.preventDefault();state.q=document.getElementById(\'hq\').value;go(\'explore\')"><input id="hq" type="search" placeholder="Search Python, database, debugging..." aria-label="Search stories"><button class="btn pri" type="submit">Search</button></form>'+
+   '<div class="stats"><span><b>'+all().length+'</b>project stories</span><span><b>'+(DEPTS.length-1)+'</b>departments</span><span><b>'+all().filter(function(c){return votes(c)>=VERIFY_AT}).length+'</b>verified by juniors</span></div></section>'+
+   '<h2 class="sec">Featured project stories</h2>'+feat.map(card).join("")+
+   '<h2 class="sec">How it works</h2><ol class="steps"><li>A senior submits a project story.</li><li>The platform organizes it by department, topic and problem.</li><li>A junior searches, reads the fix and applies the lesson.</li><li>Junior feedback shows which resources are useful.</li></ol>';
+}
+function explore(){
+  var topics=["All"].concat(Array.from(new Set(all().map(function(c){return c.topic}))).sort());
+  app.innerHTML='<section class="hero" style="padding-top:14px"><h1 style="font-size:clamp(30px,6vw,44px)">Explore project stories</h1></section>'+
+   '<div class="search"><input id="q" type="search" placeholder="Search Python, database, debugging..." value="'+esc(state.q)+'" aria-label="Search stories" oninput="state.q=this.value;paint()"></div>'+
+   '<div class="filters" role="group" aria-label="Department">'+DEPTS.map(function(d){return '<button class="chip" aria-pressed="'+(state.dept===d)+'" onclick="state.dept=\''+d+'\';explore()">'+esc(d)+'</button>'}).join("")+
+   '<select class="tp" aria-label="Topic" onchange="state.topic=this.value;paint()">'+topics.map(function(t){return '<option'+(t===state.topic?' selected':'')+' value="'+esc(t)+'">'+(t==="All"?"All topics":esc(t))+'</option>'}).join("")+'</select></div>'+
+   '<div class="count" id="count"></div><div id="list"></div>';
+  paint();
+}
+function paint(){
+  var l=all().filter(matches).sort(function(a,b){return votes(b)-votes(a)});
+  document.getElementById("count").textContent=l.length+(l.length===1?" story":" stories");
+  document.getElementById("list").innerHTML=l.length?l.map(card).join(""):'<div class="empty">No stories match yet. Try fewer words, or <b style="cursor:pointer;text-decoration:underline" onclick="go(\'contribute\')">contribute the fix</b> if you solved it.</div>';
+}
+function detail(){
+  var c=all().filter(function(x){return x.id===state.open})[0];
+  var n=votes(c),v=n>=VERIFY_AT,d=!!store.voted[c.id];
+  app.innerHTML='<div class="case"><button class="back" onclick="go(\''+state.back+'\')">← Back</button>'+
+   '<div class="meta"><span class="tag">'+esc(c.dept)+'</span><span class="tag">'+esc(c.topic)+'</span>'+(v?'<span class="badge ok">Verified</span>':'<span class="badge un">Needs testing</span>')+'</div>'+
+   '<h1>'+esc(c.title)+'</h1><div class="meta">Shared by '+esc(c.author)+'</div>'+
+   '<div class="blk"><h2>The problem</h2><p>'+esc(c.problem)+'</p></div>'+
+   '<div class="blk f"><h2>What failed</h2><p>'+esc(c.failed)+'</p></div>'+
+   '<div class="blk x"><h2>What fixed it</h2><p>'+esc(c.fix)+'</p></div>'+
+   '<div class="blk l"><h2>Lesson learned</h2><p>'+esc(c.lesson)+'</p></div>'+
+   '<div class="vote"><button class="btn pri" onclick="helped('+c.id+')"'+(d?' disabled':'')+'>'+(d?'Thanks, feedback saved':'This helped me')+'</button>'+
+   '<div class="meter"><div style="font-size:14px;margin-bottom:6px">'+Math.min(n,VERIFY_AT)+' of '+VERIFY_AT+' junior confirmations to be verified</div><div class="bar"><i style="width:'+Math.min(100,n/VERIFY_AT*100)+'%"></i></div></div></div></div>';
+}
+function helped(id){
+  var c=all().filter(function(x){return x.id===id})[0],was=votes(c)<VERIFY_AT;
+  if(store.voted[id])return;
+  store.voted[id]=1;store.votes[id]=(store.votes[id]||0)+1;save();
+  toast(was&&votes(c)>=VERIFY_AT?"Story verified by juniors":"Feedback saved");
+  detail();
+}
+function contribute(){
+  app.innerHTML='<div class="form"><h1 style="font-size:clamp(30px,6vw,44px)">Contribute a project story</h1>'+
+   '<p style="color:var(--mute)">Four short parts. Juniors find your story by the problem you describe.</p>'+
+   '<label for="t">Title (the problem, in one line)</label><input id="t" placeholder="e.g. Motor driver overheats at low speed">'+
+   '<div class="row"><div><label for="d">Department</label><select id="d">'+DEPTS.slice(1).map(function(x){return '<option>'+esc(x)+'</option>'}).join("")+'</select></div>'+
+   '<div><label for="tp">Topic</label><input id="tp" placeholder="e.g. Motors"></div></div>'+
+   '<label for="p">What was the problem?</label><textarea id="p"></textarea>'+
+   '<label for="f">What did you try that failed?</label><textarea id="f"></textarea>'+
+   '<label for="x">What finally fixed it?</label><textarea id="x"></textarea>'+
+   '<label for="l">Lesson learned</label><textarea id="l"></textarea>'+
+   '<p><button class="btn pri" onclick="publish()">Publish story</button></p></div>';
+}
+function publish(){
+  var g=function(i){return document.getElementById(i).value.trim()};
+  if(!g("t")||!g("p")||!g("x")){toast("Add a title, the problem and the fix");return}
+  var id=Date.now();
+  store.extra.push({id:id,title:g("t"),dept:g("d"),topic:g("tp")||"General",author:"You",problem:g("p"),failed:g("f")||"Not recorded.",fix:g("x"),lesson:g("l")||"Not recorded.",helped:0});
+  save();state.q="";state.dept="All";state.topic="All";toast("Story published");go("explore");
+}
+function render(){
+  ["home","explore","contribute"].forEach(function(k){var b=document.getElementById("n-"+k);if(k===(state.view==="case"?state.back:state.view))b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  if(state.view==="home")home();else if(state.view==="explore")explore();else if(state.view==="case")detail();else contribute();
+}
+render();
+</script>
+</body>
+</html>
